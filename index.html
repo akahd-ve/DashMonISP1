@@ -44,10 +44,14 @@ button{margin-top:12px;width:100%;background:transparent;color:var(--ac);border:
 .bar{height:6px;background:#1e293b;border-radius:4px;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%}
 .note{color:var(--mut);font-size:11px;margin-top:8px;line-height:1.4}
 #stat{left:254px;bottom:12px;padding:8px 12px;color:var(--mut);font-size:12px}
-.flow{stroke-dasharray:10 12;animation:flow .8s linear infinite}
+.flow{stroke-dasharray:12 10;animation:flow .62s linear infinite;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #38bdf8)}
+.route-glow{filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 12px #38bdf8);stroke-linecap:round}
 @keyframes flow{to{stroke-dashoffset:-22}}
+.range-fill{animation:rangePulse 3s ease-in-out infinite;transform-origin:center}
+@keyframes rangeDash{to{stroke-dashoffset:-38}}
+@keyframes rangePulse{0%,100%{fill-opacity:.09;stroke-opacity:.58}50%{fill-opacity:.17;stroke-opacity:.95}}
 .sto-ic{width:14px;height:14px;background:#fff;border:3px solid #0b1220;border-radius:3px;box-shadow:0 0 0 1.5px #fff,0 0 10px #fff6}
-.dist{background:#0b1220;color:#fff;border:1px solid var(--ac);border-radius:6px;padding:2px 7px;font-weight:600}
+.dist{background:#061426;color:#fff;border:1px solid #67e8f9;border-radius:7px;padding:3px 9px;font-weight:900;box-shadow:0 0 0 2px #22d3ee33,0 0 18px #22d3eeaa;text-shadow:0 0 8px #67e8f9}
 .leaflet-tooltip.dist:before{display:none}
 .leaflet-container{font:inherit}
 .gbtn{display:block;text-align:center;margin-top:0;padding:8px;border:1px dashed var(--ac);border-radius:8px;color:var(--ac);cursor:pointer}
@@ -66,7 +70,7 @@ button{margin-top:12px;width:100%;background:transparent;color:var(--ac);border:
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 #filters{width:292px;padding:18px;border-radius:18px;background:rgba(9,16,30,.95);border:1px solid rgba(148,163,184,.18);box-shadow:0 18px 55px #02061799}
 .brand-row{display:flex;align-items:center;gap:11px;margin-bottom:16px}.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0891b2,#2563eb);font-size:12px;font-weight:800;color:white;box-shadow:0 8px 22px #0891b244}
-h1{font-size:14px;letter-spacing:-.02em;margin:0 0 3px}.sub{color:#91a2bb;font-size:10px;margin:0}.search-wrap{position:relative;margin:4px 0 17px}.search-icon{position:absolute;left:12px;top:7px;color:#7dd3fc;font-size:21px;line-height:20px}
+h1{font-size:15px;font-weight:900;letter-spacing:-.025em;margin:0 0 3px}.sub{color:#91a2bb;font-size:10px;margin:0}.search-wrap{position:relative;margin:4px 0 17px}.search-icon{position:absolute;left:12px;top:7px;color:#7dd3fc;font-size:21px;line-height:20px}
 #fSearch{width:100%;height:39px;padding:0 12px 0 36px;background:#111d31;color:#e2e8f0;border:1px solid #334155;border-radius:11px;outline:none;font:11px Inter,system-ui}#fSearch:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #0ea5e922}
 .filter-block{margin:0 0 13px}.filter-label{display:block;color:#91a2bb;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px 2px}
 select{width:100%;height:40px;background:linear-gradient(180deg,#17243a,#101a2c);color:#e2e8f0;border:1px solid #34445d;border-radius:11px;padding:0 12px;font:11px Inter,system-ui;outline:none;cursor:pointer}select:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #0ea5e922}select option{background:#101a2c;color:#e2e8f0}
@@ -74,16 +78,28 @@ select{width:100%;height:40px;background:linear-gradient(180deg,#17243a,#101a2c)
 .node-label{border-radius:6px;padding:4px 7px;font:800 10px Inter,system-ui;letter-spacing:.01em;box-shadow:0 3px 12px #020617aa;border:1px solid #ffffff88}#stat{left:322px;background:rgba(9,16,30,.9);border:1px solid #334155;border-radius:10px;padding:9px 13px;color:#cbd5e1;font:11px Inter,system-ui}
 @media(max-width:700px){#filters{width:calc(100% - 24px);max-width:360px;max-height:54vh;overflow:auto}#stat{display:none}}
 
+
+#deployPanel{right:12px;top:12px;bottom:12px;width:370px;max-height:calc(100% - 24px);overflow:auto;padding:15px 16px;display:none;background:rgba(9,16,30,.96);border:1px solid rgba(148,163,184,.2);border-radius:16px;box-shadow:0 18px 55px #020617aa;scrollbar-width:thin;scrollbar-color:#334155 transparent}
+.deploy-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}.deploy-heading{font-size:12px;font-weight:800;color:#e2e8f0}.deploy-node{font-size:10px;color:#7dd3fc;margin-top:3px}.deploy-summary{border:1px solid #334155;border-radius:10px;background:#111d31;padding:10px;margin:0 0 10px}.deploy-summary-title{font-size:10px;font-weight:800;color:#cbd5e1;margin-bottom:7px}.deploy-summary-meta{font-size:10px;color:#94a3b8;margin-bottom:8px}.deploy-badge{display:inline-flex;align-items:center;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.04em}.deploy-badge.ready{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}.deploy-badge.incomplete{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444}.deploy-saved{font-size:9px;color:#94a3b8;margin-top:8px}.deploy-group{border:1px solid #26364d;border-radius:11px;padding:10px;margin:10px 0;background:#0e192b}.deploy-group-title{font-size:10px;font-weight:800;letter-spacing:.06em;color:#93c5fd;text-transform:uppercase;margin-bottom:9px}.deploy-date-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}.deploy-date label{display:block;font-size:9px;color:#91a2bb;margin-bottom:4px}.deploy-date input{width:100%;min-width:0;background:#111d31;color:#e2e8f0;border:1px solid #33445d;border-radius:7px;padding:7px 6px;font:10px Inter,system-ui;color-scheme:dark}.deploy-check{display:flex;align-items:flex-start;gap:8px;padding:6px 1px;border-top:1px solid #1e2b40;font-size:10px;line-height:1.35;color:#dbe5f2}.deploy-check:first-of-type{border-top:0}.deploy-check input{margin:1px 0 0;flex:none;accent-color:#22d3ee}.deploy-options{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 7px 22px}.deploy-options label{display:flex;align-items:center;gap:4px;background:#142238;border:1px solid #33445d;border-radius:7px;padding:5px 7px;font-size:9px;color:#cbd5e1}.deploy-options input{accent-color:#22d3ee}.deploy-select{margin:5px 0 8px 22px!important;width:calc(100% - 22px)!important;height:32px!important;font-size:10px!important}.deploy-status{font-size:9px;color:#86efac;min-height:12px;margin-top:8px}.deploy-history{font-size:9px;color:#94a3b8;margin-top:5px;line-height:1.45}.issue-history{font-size:9px;color:#94a3b8;margin-top:5px;line-height:1.45}.issue-history div{padding-top:3px}.deploy-empty{font-size:10px;color:#91a2bb;line-height:1.5;padding:12px 2px}
+.range-fill{stroke:none!important;fill:#94a3b8;fill-opacity:.13;animation:rangePulse 3s ease-in-out infinite}
+@keyframes rangePulse{0%,100%{fill-opacity:.08}50%{fill-opacity:.18}}
+@media(max-width:700px){#deployPanel{right:12px;left:12px;top:calc(54vh + 12px);bottom:12px;width:auto;max-height:none} }
+
 </style></head><body>
 <div id="map"></div>
 <div id="filters" class="panel">
-  <div class="brand-row"><div class="brand-mark">ISP</div><div><h1>Network Operations</h1><div class="sub">Deployment monitoring · Sumatra</div></div></div>
+  <div class="brand-row"><div class="brand-mark">ISP</div><div><h1>Node Deployment Area 1</h1><div class="sub">Deployment monitoring · Sumatra</div></div></div>
   <div class="search-wrap"><span class="search-icon">⌕</span><input id="fSearch" type="search" placeholder="Cari Site ID / Node / STO..." autocomplete="off"></div>
   <div class="filter-block"><label class="filter-label" for="fReg">Region</label><select id="fReg"><option value="">◈  Semua Region</option></select></div>
   <div class="filter-block"><label class="filter-label" for="fSto">STO</label><select id="fSto"><option value="">▦  Semua STO</option></select></div>
   <div class="filter-block"><label class="filter-label" for="fProg">Progress ISP</label><select id="fProg"><option value="">●  Semua Progress</option></select></div>
   <div class="filter-footer"><button id="reset" type="button">↺  Reset filter</button></div>
   <div class="filter-footnote">Peta online · OpenStreetMap</div>
+</div>
+<div id="deployPanel" class="panel">
+  <div class="deploy-head"><div><div class="deploy-heading">Checklist Pelaksanaan Deployment</div><div class="deploy-node" id="deployNodeName">Pilih node pada peta</div></div></div>
+  <div id="deployContent" class="deploy-empty">Klik salah satu Node pada peta untuk mengisi dan menyimpan checklist deployment.</div>
+  <div class="deploy-status" id="deployStatus"></div><div class="deploy-history" id="deployHistory"></div>
 </div>
 <div id="stat" class="panel"></div>
 <div id="info" class="panel"></div>
@@ -113,20 +129,94 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 // Peta online tunggal: OpenStreetMap (tanpa API key).
 const osmTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
 map.createPane('stoPane');map.getPane('stoPane').style.zIndex=350; // Marker STO berada di bawah marker node agar node pada koordinat sama tetap bisa diklik.
-const stoLayer=L.layerGroup().addTo(map),nodeLayer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map);
+const stoLayer=L.layerGroup().addTo(map),nodeLayer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map),rangeLayer=L.layerGroup().addTo(map);
 
 const st={reg:'',prog:'',sto:'',search:''};
 Object.entries(REGN).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=`◈  ${v} · ${RAW.filter(r=>r.reg===k).length}`;fReg.appendChild(o)});
 STOL.map(s=>s.code).sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=`▦  ${c}`;fSto.appendChild(o)});
-STAGES.forEach((stage,i)=>{const o=document.createElement('option');o.value=stage;o.textContent=`●  ${stage} (${RAW.filter(r=>r.prog===stage).length})`;fProg.appendChild(o)});
+STAGES.forEach((stage,i)=>{const o=document.createElement('option');o.value=stage;o.textContent=`●  ${stage} (${RAW.filter(r=>r.prog===stage).length})`;o.style.backgroundColor=SCOL[i];o.style.color=i===4?'#fff':'#07111f';o.style.fontWeight='800';fProg.appendChild(o)});
+function paintProgressFilter(){const i=STAGES.indexOf(st.prog);if(i<0){fProg.style.background='linear-gradient(180deg,#17243a,#101a2c)';fProg.style.color='#e2e8f0';fProg.style.borderColor='#34445d'}else{fProg.style.background=SCOL[i];fProg.style.color=i===4?'#fff':'#07111f';fProg.style.borderColor=SCOL[i];fProg.style.fontWeight='900'}}
+paintProgressFilter();
 fReg.onchange=()=>{st.reg=fReg.value;render()};
 fSto.onchange=()=>{st.sto=fSto.value;render()};
-fProg.onchange=()=>{st.prog=fProg.value;const i=STAGES.indexOf(st.prog);fProg.style.borderLeft=st.prog?`5px solid ${SCOL[i]}`:'1px solid #34445d';render()};
+fProg.onchange=()=>{st.prog=fProg.value;paintProgressFilter();render()};
 fSearch.addEventListener('input',()=>{st.search=fSearch.value.trim().toLowerCase();render(false)});
-reset.onclick=()=>{st.reg='';st.prog='';st.sto='';st.search='';fReg.value='';fSto.value='';fProg.value='';fSearch.value='';fProg.style.borderLeft='';render()};
+reset.onclick=()=>{st.reg='';st.prog='';st.sto='';st.search='';fReg.value='';fSto.value='';fProg.value='';fSearch.value='';paintProgressFilter();render()};
 
 let sel=null,anim=null,activePopup=null;
 const issueStore=(()=>{try{return JSON.parse(localStorage.getItem('isp_node_issues')||'{}')}catch(e){return {}}})();
+const deployStore=(()=>{try{return JSON.parse(localStorage.getItem('isp_node_deployment')||'{}')}catch(e){return {}}})();
+const DEPLOY_GROUPS=[
+ {key:'instalasi',title:'Instalasi Node',dates:true,items:[
+  {key:'izin_site_instalasi',label:'Izin Masuk Site'},
+  {key:'material_mos',label:'Material MOS'},
+  {key:'pondasi_frame',label:'Pondasi / Insert Frame'},
+  {key:'sfp_need',label:'Kebutuhan SFP',options:['1G','10G','Cascade','Direct ME']},
+  {key:'logic_olt',label:'Logic OLT'}, {key:'power_on',label:'Power On'},
+  {key:'config_olt',label:'Config OLT'}, {key:'config_me',label:'Config ME'}]},
+ {key:'uplink',title:'OSP Uplink Node',dates:true,items:[
+  {key:'uplink_status',label:'Uplink',select:['— Pilih status —','Ready','On Progress','QE']},
+  {key:'sfp_direct_me',label:'SFP Direct ME'}, {key:'jumper_me',label:'Jumper To ME'},
+  {key:'open_port_me',label:'Open Port ME'}, {key:'izin_site_uplink',label:'Izin Masuk Site'},
+  {key:'kunci_olt',label:'Kunci OLT'}, {key:'redaman_onsite',label:'Redaman Onsite'}]}
+];
+function formatSavedAt(value){
+ if(!value)return 'Belum pernah disimpan';
+ try{return new Date(value).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){return String(value)}
+}
+function deploymentComplete(data){
+ const datesOk=['instalasi_start','instalasi_finish','uplink_start','uplink_finish'].every(k=>!!data[k]);
+ const checks=DEPLOY_GROUPS.flatMap(g=>g.items.map(it=>({g,it})));
+ const itemsOk=checks.every(({it})=>{
+   if(it.select)return !!data[it.key];
+   if(it.options)return Array.isArray(data[it.key])&&data[it.key].length>0;
+   return data[it.key]===true;
+ });
+ return datesOk&&itemsOk;
+}
+function deploymentSummaryHTML(n,data){
+ const ready=deploymentComplete(data);
+ const history=Array.isArray(data.saveHistory)?data.saveHistory.slice().reverse().slice(0,5):[];
+ return `<div class="deploy-summary" data-deploy-summary><div class="deploy-summary-title">INSTALASI NODE · RINGKASAN</div><div class="deploy-summary-meta">ID Node: <b>${esc(n.no)}</b> &nbsp;·&nbsp; ${esc(n.node)}</div><span class="deploy-badge ${ready?'ready':'incomplete'}">${ready?'READY INTG':'INCOMPLETE'}</span><div class="deploy-saved">Terakhir disimpan: ${esc(formatSavedAt(data.savedAt))}</div><div class="deploy-history">Riwayat saved: ${history.length?history.map(t=>`<div>• ${esc(formatSavedAt(t))}</div>`).join(''):'belum ada'}</div></div>`;
+}
+function renderDeploymentChecklist(n){
+ const panel=document.getElementById('deployPanel'),content=document.getElementById('deployContent');
+ panel.style.display='block';document.getElementById('deployNodeName').textContent=`${n.node} · STO ${n.sto} · ${n.prog}`;
+ const key=String(n.no),data=deployStore[key]||{};
+
+ const groups=DEPLOY_GROUPS.map(g=>{
+   const dates=`<div class="deploy-date-row"><div class="deploy-date"><label>Start ${g.key==='instalasi'?'Instalasi':'OSP Uplink'}</label><input type="date" data-deploy-key="${g.key}_start" value="${esc(data[g.key+'_start']||'')}"></div><div class="deploy-date"><label>Finish ${g.key==='instalasi'?'Instalasi':'OSP Uplink'}</label><input type="date" data-deploy-key="${g.key}_finish" value="${esc(data[g.key+'_finish']||'')}"></div></div>`;
+   const items=g.items.map(it=>{
+    if(it.select)return `<div class="deploy-check"><span>${esc(it.label)}</span></div><select class="deploy-select" data-deploy-key="${it.key}">${it.select.map((v,i)=>`<option value="${i?v:''}" ${data[it.key]===(i?v:'')?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
+    const checked=!!data[it.key];
+    if(it.options){const chosen=Array.isArray(data[it.key])?data[it.key]:[];return `<div class="deploy-check"><span>${esc(it.label)}</span></div><div class="deploy-options">${it.options.map(o=>`<label><input type="checkbox" data-deploy-option="${it.key}" value="${esc(o)}" ${chosen.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`}
+    return `<label class="deploy-check"><input type="checkbox" data-deploy-key="${it.key}" ${checked?'checked':''}><span>${esc(it.label)}</span></label>`;
+   }).join('');
+   return `<section class="deploy-group"><div class="deploy-group-title">${esc(g.title)}</div>${g.key==='instalasi'?deploymentSummaryHTML(n,data):''}${dates}${items}</section>`;
+ }).join('');
+ content.innerHTML=groups;
+ content.querySelectorAll('[data-deploy-key],[data-deploy-option]').forEach(el=>el.addEventListener('change',()=>{
+   const record=deployStore[key]||(deployStore[key]={});
+   if(el.hasAttribute('data-deploy-option')){
+    const k=el.dataset.deployOption,arr=Array.isArray(record[k])?record[k]:[];
+    record[k]=el.checked?[...new Set([...arr,el.value])]:arr.filter(v=>v!==el.value);
+   }else if(el.type==='checkbox')record[el.dataset.deployKey]=el.checked;
+   else record[el.dataset.deployKey]=el.value;
+   record.savedAt=new Date().toISOString();
+   record.saveHistory=Array.isArray(record.saveHistory)?record.saveHistory:[];
+   record.saveHistory.push(record.savedAt);
+   record.saveHistory=record.saveHistory.slice(-20);
+   try{
+    localStorage.setItem('isp_node_deployment',JSON.stringify(deployStore));
+    document.getElementById('deployStatus').textContent='Checklist tersimpan otomatis di browser ini.';
+    const summary=content.querySelector('[data-deploy-summary]');
+    if(summary)summary.outerHTML=deploymentSummaryHTML(n,record);
+   }catch(e){document.getElementById('deployStatus').textContent='Gagal menyimpan checklist: penyimpanan browser penuh.'}
+ }));
+ document.getElementById('deployStatus').textContent='Perubahan tersimpan otomatis · khusus node terpilih.';
+ document.getElementById('deployHistory').textContent=data.savedAt?`History saved: ${formatSavedAt(data.savedAt)}`:'History saved: belum ada';
+}
+
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const weatherText=code=>({0:'Cerah',1:'Cerah berawan',2:'Berawan sebagian',3:'Berawan',45:'Berkabut',48:'Kabut tebal',51:'Gerimis ringan',53:'Gerimis',55:'Gerimis lebat',61:'Hujan ringan',63:'Hujan',65:'Hujan lebat',71:'Salju ringan',73:'Salju',75:'Salju lebat',80:'Hujan lokal',81:'Hujan lokal',82:'Hujan deras lokal',95:'Badai petir',96:'Badai petir + hujan es',99:'Badai petir kuat'}[code]||'Kondisi tidak diketahui');
 async function loadWeather(lat,lon,box){
@@ -139,7 +229,7 @@ async function loadWeather(lat,lon,box){
 }
 
 function clearRoute(){if(anim)cancelAnimationFrame(anim);anim=null;routeLayer.clearLayers();sel=null;if(activePopup){map.closePopup(activePopup);activePopup=null}}
-map.on('click',clearRoute);
+map.on('click',()=>{clearRoute();rangeLayer.clearLayers();document.getElementById('deployPanel').style.display='none'});
 
 function render(fit=true){
   clearRoute();stoLayer.clearLayers();nodeLayer.clearLayers();
@@ -147,7 +237,7 @@ function render(fit=true){
   const usedSto=new Set(vis.map(n=>n.sto));
   usedSto.forEach(c=>{const s=STO[c];
     L.marker(s.c,{pane:'stoPane',icon:L.divIcon({className:'',html:'<div class="sto-ic"></div>',iconSize:[14,14]}),zIndexOffset:0})
-     .bindTooltip('STO '+c,{permanent:true,direction:'top',offset:[0,-8],className:'sto-label',opacity:1}).addTo(stoLayer)});
+     .bindTooltip('STO '+c,{permanent:true,direction:'top',offset:[0,-8],className:'sto-label',opacity:1}).on('click',e=>{L.DomEvent.stopPropagation(e);clearRoute();showStoRange(c)}).addTo(stoLayer)});
   vis.forEach(n=>{
     const m=L.circleMarker(n.n,{radius:7,color:'#07111f',weight:1.5,fillColor:SCOL[n.stage],fillOpacity:.98}).addTo(nodeLayer);
     // Label hanya Site ID/nama node; progress ada di popup.
@@ -159,16 +249,24 @@ function render(fit=true){
   if(fit&&pts.length)map.flyToBounds(L.latLngBounds(pts).pad(.15),{duration:.7,maxZoom:12});
 }
 
+function showStoRange(code){
+  rangeLayer.clearLayers();const center=STO[code].c;
+  const area=L.circle(center,{radius:80000,stroke:false,fillColor:'#94a3b8',fillOpacity:.13,interactive:false,className:'range-fill'}).addTo(rangeLayer);
+  map.flyToBounds(area.getBounds().pad(.12),{duration:.85,maxZoom:9});
+}
+
 function decodePolyline(encoded,precision=6){
   let index=0,lat=0,lng=0,coords=[];
   while(index<encoded.length){let b,shift=0,result=0;do{b=encoded.charCodeAt(index++)-63;result|=(b&31)<<shift;shift+=5}while(b>=32);lat+=((result&1)?~(result>>1):(result>>1));shift=0;result=0;do{b=encoded.charCodeAt(index++)-63;result|=(b&31)<<shift;shift+=5}while(b>=32);lng+=((result&1)?~(result>>1):(result>>1));coords.push([lat/10**precision,lng/10**precision]);}
   return coords;
 }
 function showRoute(n,marker){
-  clearRoute();sel=n;
+  clearRoute();rangeLayer.clearLayers();sel=n;renderDeploymentChecklist(n);
   const col=SCOL[n.stage],pct=Math.round((n.stage+1)/STAGES.length*100);
   const diffSto=!n.co&&n.near.code!==n.sto;
-  const issue=issueStore[String(n.no)]||'';
+  const issueRecord=issueStore[String(n.no)]||'';
+  const issue=typeof issueRecord==='string'?issueRecord:(issueRecord.text||'');
+  const issueHistory=typeof issueRecord==='object'&&Array.isArray(issueRecord.history)?issueRecord.history:[];
   const html=`<div class="popup-card">
     <div class="popup-head"><div><div class="popup-title">${esc(n.node)}</div><div class="popup-sub">${esc(REGN[n.reg])} · STO ${esc(n.sto)}</div></div><span class="popup-tag" style="background:${col}">${esc(n.prog)}</span></div>
     <div class="popup-sub" style="margin-top:10px">${n.co?`Lokasi sama dengan STO ${esc(n.sto)}`:`Jarak ke STO terdekat (${esc(n.near.code)})`}</div><div class="popup-distance">${n.co?'0 km':n.dNear.toFixed(2)+' km'}</div>
@@ -177,10 +275,17 @@ function showRoute(n,marker){
     ${diffSto?`<div class="popup-sub" style="margin-top:6px">STO terdekat ${esc(n.near.code)} berbeda dari STO induk ${esc(n.sto)}.</div>`:''}
     <div class="weather-card"><div class="weather-title">Cuaca hari ini · titik node</div><div data-weather><div class="weather-detail">Memuat cuaca...</div></div></div>
     <label class="issue-label" for="issue-${n.no}">Issue / kendala lapangan</label><textarea class="issue-input" id="issue-${n.no}" placeholder="Tulis issue, kendala material, akses, perizinan...">${esc(issue)}</textarea>
-    <button class="issue-save" type="button" data-save-issue="${n.no}">Simpan Issue</button><div class="issue-status" data-issue-status></div>
+    <button class="issue-save" type="button" data-save-issue="${n.no}">Simpan Issue</button><div class="issue-status" data-issue-status></div><div class="issue-history" data-issue-history>${issueHistory.length?issueHistory.slice().reverse().slice(0,5).map(h=>`<div>Saved: ${esc(formatSavedAt(h.savedAt))}</div>`).join(''):'Belum ada history penyimpanan issue.'}</div>
     <div class="popup-sub route-note" style="margin-top:8px">Cuaca dari Open-Meteo. Sedang mencari rute pedestrian pada jaringan jalan OpenStreetMap.</div>
   </div>`;
-  const popup=L.popup({className:'node-popup',closeButton:true,autoPan:true,autoPanPadding:[24,24],keepInView:true,maxWidth:300,offset:[0,-8]})
+  // Geser popup ke sisi berlawanan dari arah rute agar jalur pengukuran tetap terlihat.
+  let popupOffset=[150,-24];
+  if(!n.co){
+    const p0=map.project(n.n,map.getZoom()),p1=map.project(n.near.c,map.getZoom());
+    const vx=p1.x-p0.x,vy=p1.y-p0.y,len=Math.hypot(vx,vy)||1;
+    popupOffset=[Math.round(-vx/len*175),Math.round(-vy/len*135-8)];
+  }
+  const popup=L.popup({className:'node-popup',closeButton:true,autoPan:true,autoPanPadding:[30,30],keepInView:true,maxWidth:300,offset:popupOffset})
     .setLatLng(n.n).setContent(html).openOn(map);
   activePopup=popup;
   const box=popup.getElement();
@@ -189,16 +294,21 @@ function showRoute(n,marker){
     const save=box.querySelector('[data-save-issue]');
     save.addEventListener('click',()=>{
       const value=box.querySelector('.issue-input').value.trim();
-      issueStore[String(n.no)]=value;
-      try{localStorage.setItem('isp_node_issues',JSON.stringify(issueStore));box.querySelector('[data-issue-status]').textContent='Issue berhasil disimpan di browser ini.'}
+      const previous=issueStore[String(n.no)];
+      const history=typeof previous==='object'&&Array.isArray(previous.history)?previous.history:[];
+      const savedAt=new Date().toISOString();
+      history.push({savedAt,text:value});
+      issueStore[String(n.no)]={text:value,history};
+      try{localStorage.setItem('isp_node_issues',JSON.stringify(issueStore));box.querySelector('[data-issue-status]').textContent='Issue berhasil disimpan di browser ini.';box.querySelector('[data-issue-history]').innerHTML=history.slice().reverse().slice(0,5).map(h=>`<div>Saved: ${esc(formatSavedAt(h.savedAt))}</div>`).join('')}
       catch(e){box.querySelector('[data-issue-status]').textContent='Gagal menyimpan: penyimpanan browser penuh.'}
     });
   }
   L.circleMarker(n.n,{radius:14,color:col,weight:2,fill:false,opacity:.9}).addTo(routeLayer);
   if(n.co)return; // Popup tetap tampil untuk node tepat di koordinat STO.
   const a=n.n,b=n.near.c;
-  const straight=L.polyline([a,b],{color:col,weight:2,dashArray:'5 7',opacity:.35}).addTo(routeLayer);
-  const routeLine=L.polyline([a,a],{color:col,weight:4,opacity:.95,className:'flow'}).addTo(routeLayer);
+  const straight=L.polyline([a,b],{color:'#e2e8f0',weight:2.5,dashArray:'5 7',opacity:.48}).addTo(routeLayer);
+  L.polyline([a,a],{color:'#ffffff',weight:12,opacity:.72,className:'route-glow'}).addTo(routeLayer);
+  const routeLine=L.polyline([a,a],{color:'#38bdf8',weight:6,opacity:1,className:'flow'}).addTo(routeLayer);
   const popupBox=popup.getElement();
   const routeNote=popupBox&&popupBox.querySelector('.route-note');
   (async()=>{
@@ -208,7 +318,7 @@ function showRoute(n,marker){
       const data=await response.json();if(activePopup!==popup)return;const leg=data.trip&&data.trip.legs&&data.trip.legs[0];
       if(!leg||!leg.shape)throw new Error('Rute pedestrian tidak ditemukan');
       const shape=decodePolyline(leg.shape,6);if(!shape.length)throw new Error('Geometri rute kosong');
-      routeLine.setLatLngs(shape);straight.setStyle({opacity:.08});
+      routeLine.setLatLngs(shape);routeLine.setStyle({color:'#22d3ee',weight:6,opacity:1});routeLine.bringToFront();straight.setStyle({opacity:.10});
       const km=data.trip.summary.length;
       L.tooltip({permanent:true,direction:'top',className:'dist'}).setLatLng(shape[Math.floor(shape.length/2)]).setContent(km.toFixed(2)+' km · pedestrian').addTo(routeLayer);
       if(routeNote)routeNote.textContent='Rute mengikuti jaringan jalan/jalur pejalan kaki OpenStreetMap · '+km.toFixed(2)+' km.';
