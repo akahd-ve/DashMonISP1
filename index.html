@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Geo Analytics Deployment ISP</title>
+<title>ISP Deployment · Network Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root{--bg:#0b1220;--panel:rgba(15,23,42,.92);--line:#263247;--tx:#e2e8f0;--mut:#8b9bb4;--ac:#22d3ee}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);font:13px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--tx)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);font:13px Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--tx)}
 #map{position:absolute;inset:0;background:var(--bg)}
 .panel{position:absolute;z-index:1000;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px);box-shadow:0 8px 30px #0008}
 #filters{left:12px;top:12px;width:230px;max-height:calc(100% - 24px);overflow:auto;padding:14px}
@@ -21,14 +22,14 @@ select:focus{border-color:var(--ac);box-shadow:0 0 0 2px #22d3ee22}
 .sto-label{background:#f8fafc;color:#0b1220;border:1px solid #64748b;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px #0008}.leaflet-tooltip.sto-label:before{display:none}
 .node-label{background:var(--label-color,#22d3ee);color:#07111f;border:1px solid #ffffffaa;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px #0008}
 .leaflet-tooltip.node-label:before{display:none}
-.node-label.stage-0{background:#ef4444;}
-.node-label.stage-1{background:#f97316;}
-.node-label.stage-2{background:#f59e0b;}
-.node-label.stage-3{background:#eab308;}
-.node-label.stage-4{background:#a3e635;}
-.node-label.stage-5{background:#4ade80;}
-.node-label.stage-6{background:#2dd4bf;}
-.node-label.stage-7{background:#22d3ee;}
+.node-label.stage-0{background:#cbd5e1;color:#0b1220;}
+.node-label.stage-1{background:#fb923c;color:#0b1220;}
+.node-label.stage-2{background:#fbbf24;color:#0b1220;}
+.node-label.stage-3{background:#facc15;color:#0b1220;}
+.node-label.stage-4{background:#ef4444;color:#fff;}
+.node-label.stage-5{background:#a3e635;color:#0b1220;}
+.node-label.stage-6{background:#34d399;color:#0b1220;}
+.node-label.stage-7{background:#22c55e;color:#052e16;}
 .node-popup .leaflet-popup-content-wrapper{background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;box-shadow:0 12px 35px #0009;animation:popupIn .22s ease-out both}
 .node-popup .leaflet-popup-tip{background:#0f172a}
 .node-popup .leaflet-popup-content{margin:12px 14px;width:250px!important}
@@ -60,34 +61,36 @@ button{margin-top:12px;width:100%;background:transparent;color:var(--ac);border:
 .popup-card{width:260px}.popup-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.popup-title{font-size:15px;font-weight:800}.popup-sub{font-size:11px;color:#94a3b8;margin-top:3px}.popup-tag{font-size:9px;font-weight:800;border-radius:5px;padding:3px 6px;color:#07111f;white-space:nowrap}.popup-distance{font-size:23px;font-weight:800;color:#67e8f9;margin:8px 0 2px}.popup-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #263247;font-size:11px}.popup-row span{color:#94a3b8}.weather-card{background:#111c30;border:1px solid #334155;border-radius:8px;padding:8px;margin-top:9px}.weather-title{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}.weather-main{font-size:17px;font-weight:800;margin-top:3px}.weather-detail{font-size:10px;color:#cbd5e1;margin-top:3px}.issue-label{font-size:10px;color:#94a3b8;display:block;margin:10px 0 5px}.issue-input{width:100%;min-height:58px;resize:vertical;background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:7px;padding:7px;font:11px system-ui}.issue-save{width:100%;margin-top:6px;background:#0e7490;color:white;border:0;border-radius:7px;padding:7px;font-weight:700;cursor:pointer}.issue-status{font-size:10px;color:#86efac;margin-top:4px;min-height:12px}
 .leaflet-popup.node-popup{z-index:1200}.node-popup .leaflet-popup-content{margin:12px 14px;width:260px!important}
 
-@media(max-width:700px){#info{top:auto;bottom:12px;right:12px;left:12px;width:auto}#stat{display:none}#filters{width:190px}}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+#filters{width:292px;padding:18px;border-radius:18px;background:rgba(9,16,30,.95);border:1px solid rgba(148,163,184,.18);box-shadow:0 18px 55px #02061799}
+.brand-row{display:flex;align-items:center;gap:11px;margin-bottom:16px}.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0891b2,#2563eb);font-size:12px;font-weight:800;color:white;box-shadow:0 8px 22px #0891b244}
+h1{font-size:14px;letter-spacing:-.02em;margin:0 0 3px}.sub{color:#91a2bb;font-size:10px;margin:0}.search-wrap{position:relative;margin:4px 0 17px}.search-icon{position:absolute;left:12px;top:7px;color:#7dd3fc;font-size:21px;line-height:20px}
+#fSearch{width:100%;height:39px;padding:0 12px 0 36px;background:#111d31;color:#e2e8f0;border:1px solid #334155;border-radius:11px;outline:none;font:11px Inter,system-ui}#fSearch:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #0ea5e922}
+.filter-block{margin:0 0 13px}.filter-label{display:block;color:#91a2bb;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:0 0 6px 2px}
+select{width:100%;height:40px;background:linear-gradient(180deg,#17243a,#101a2c);color:#e2e8f0;border:1px solid #34445d;border-radius:11px;padding:0 12px;font:11px Inter,system-ui;outline:none;cursor:pointer}select:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #0ea5e922}select option{background:#101a2c;color:#e2e8f0}
+.filter-footer{border-top:1px solid #26364d;padding-top:12px}#reset{margin:0;width:100%;height:36px;border:1px solid #33445d;border-radius:10px;background:#142238;color:#cbd5e1;font:600 11px Inter,system-ui}#reset:hover{background:#1d3552;border-color:#38bdf8;color:#e0f2fe}.filter-footnote{margin-top:12px;color:#71839d;font-size:9px;text-align:center;letter-spacing:.04em}
+.node-label{border-radius:6px;padding:4px 7px;font:800 10px Inter,system-ui;letter-spacing:.01em;box-shadow:0 3px 12px #020617aa;border:1px solid #ffffff88}#stat{left:322px;background:rgba(9,16,30,.9);border:1px solid #334155;border-radius:10px;padding:9px 13px;color:#cbd5e1;font:11px Inter,system-ui}
+@media(max-width:700px){#filters{width:calc(100% - 24px);max-width:360px;max-height:54vh;overflow:auto}#stat{display:none}}
+
 </style></head><body>
 <div id="map"></div>
 <div id="filters" class="panel">
-  <h1>Geo Analytics ISP</h1><div class="sub">Sebaran Node OLT &amp; STO</div>
-  <div class="filter-block"><label class="filter-label" for="fReg">Region</label><select id="fReg"><option value="">Semua Region</option></select></div>
-  <div class="filter-block"><label class="filter-label" for="fSto">STO</label><select id="fSto"><option value="">Semua STO</option></select></div>
-  <div class="filter-block"><label class="filter-label" for="fProg">Progress ISP</label><select id="fProg"><option value="">Semua Progress</option></select></div>
-  <h2>Legenda Progress</h2>
-  <div class="stage-legend">
-    <span class="legend-chip"><i style="background:#cbd5e1"></i>Aanwijzing</span>
-    <span class="legend-chip"><i style="background:#ef4444"></i>Drop Site</span>
-    <span class="legend-chip"><i style="background:#22c55e"></i>On Air</span>
-  </div>
-  <h2>Data &amp; Peta</h2>
-  <label class="csvbox">Import Issue dari CSV<input id="csvfile" type="file" accept=".csv,text/csv"></label>
-  <div id="csvstat" class="filter-hint">Kolom CSV yang dikenali: Node dan Issue.</div>
-  <label class="gbtn" id="gdrop" style="margin-top:8px">Pilih / seret file GeoJSON<input id="gfile" type="file" accept=".geojson,.json,application/json" hidden></label>
-  <div id="gstat">Belum dimuat. Sumatra (kode prov 11–19, 21) disaring otomatis.</div>
-  <label class="row" style="margin-top:6px"><input type="checkbox" id="tilesOn" checked>Peta dasar online (OSM)</label>
-  <button id="reset">Reset filter</button>
+  <div class="brand-row"><div class="brand-mark">ISP</div><div><h1>Network Operations</h1><div class="sub">Deployment monitoring · Sumatra</div></div></div>
+  <div class="search-wrap"><span class="search-icon">⌕</span><input id="fSearch" type="search" placeholder="Cari Site ID / Node / STO..." autocomplete="off"></div>
+  <div class="filter-block"><label class="filter-label" for="fReg">Region</label><select id="fReg"><option value="">◈  Semua Region</option></select></div>
+  <div class="filter-block"><label class="filter-label" for="fSto">STO</label><select id="fSto"><option value="">▦  Semua STO</option></select></div>
+  <div class="filter-block"><label class="filter-label" for="fProg">Progress ISP</label><select id="fProg"><option value="">●  Semua Progress</option></select></div>
+  <div class="filter-footer"><button id="reset" type="button">↺  Reset filter</button></div>
+  <div class="filter-footnote">Peta online · OpenStreetMap</div>
 </div>
 <div id="stat" class="panel"></div>
 <div id="info" class="panel"></div>
 <script>
 const RAW=[{"no":82,"reg":"SBT","prog":"AANWIJZING","sto":"PSB","s":[-1.303387,100.511299],"node":"STO PSB","n":[-1.303387,100.511299]},{"no":83,"reg":"SBU","prog":"AANWIJZING","sto":"SIP","s":[1.595326,99.281032],"node":"STO SIP","n":[1.595326,99.281032]},{"no":79,"reg":"SBT","prog":"AANWIJZING","sto":"BKR","s":[0.438729,101.452864],"node":"BKG091","n":[0.25975,101.312]},{"no":85,"reg":"SBS","prog":"AANWIJZING","sto":"PAP","s":[-1.621454,103.634515],"node":"SGE014","n":[-1.538,103.89]},{"no":43,"reg":"SBS","prog":"DONE SURVEY","sto":"TPL","s":[-1.885094,105.682708],"node":"STO TPL","n":[-1.885094,105.682708]},{"no":44,"reg":"SBT","prog":"DONE SURVEY","sto":"KGG","s":[-1.032523,101.686018],"node":"STO KGG","n":[-1.032523,101.686018]},{"no":51,"reg":"SBT","prog":"DONE SURVEY","sto":"PWG","s":[0.667949,101.611372],"node":"KANTOR DESA","n":null},{"no":52,"reg":"SBS","prog":"DONE SURVEY","sto":"OKI","s":[-3.851083,104.892594],"node":"STO OKI","n":[-3.851083,104.892594]},{"no":53,"reg":"SBS","prog":"DONE SURVEY","sto":"TAB","s":[-3.372979,104.596214],"node":"STO TAB","n":[-3.372979,104.596214]},{"no":54,"reg":"SBU","prog":"DONE SURVEY","sto":"JHO","s":[5.296097,95.609392],"node":"STO JHO","n":[5.296097,95.609392]},{"no":55,"reg":"SBU","prog":"DONE SURVEY","sto":"TSE","s":[5.01576,95.91399],"node":"STO TSE","n":[5.01576,95.91399]},{"no":61,"reg":"SBU","prog":"DONE SURVEY","sto":"KTN","s":[3.487478,97.811054],"node":"KTN754","n":[3.397956,97.89423]},{"no":90,"reg":"SBT","prog":"DONE SURVEY","sto":"KOU","s":[-0.385546,100.396645],"node":"STOKOU","n":[-0.385546,100.396645]},{"no":91,"reg":"SBT","prog":"DONE SURVEY","sto":"KYT","s":[-0.543338,100.336087],"node":"STOKYT","n":[-0.543338,100.336087]},{"no":92,"reg":"SBT","prog":"DONE SURVEY","sto":"PUK","s":[-0.650338,100.21872],"node":"STOPUK","n":[-0.650338,100.21872]},{"no":93,"reg":"SBT","prog":"DONE SURVEY","sto":"SIG","s":[-0.180704,100.597403],"node":"STOSIG","n":[-0.180704,100.597403]},{"no":94,"reg":"SBT","prog":"DONE SURVEY","sto":"SIU","s":[-0.348329,100.543808],"node":"STOSIU","n":[-0.348329,100.543808]},{"no":95,"reg":"SBT","prog":"DONE SURVEY","sto":"SMU","s":[-0.461787,100.512492],"node":"STOSMU","n":[-0.461787,100.512492]},{"no":96,"reg":"SBT","prog":"DONE SURVEY","sto":"SUP","s":[-0.358516,100.411187],"node":"STOSUP","n":[-0.358516,100.411187]},{"no":97,"reg":"SBT","prog":"DONE SURVEY","sto":"BKP","s":[-1.442871,100.599925],"node":"STOBKP","n":[-1.442871,100.599925]},{"no":98,"reg":"SBT","prog":"DONE SURVEY","sto":"GMN","s":[-1.022086,101.603882],"node":"STOGMN","n":[-1.022086,101.603882]},{"no":99,"reg":"SBT","prog":"DONE SURVEY","sto":"MSB","s":[-1.425153,98.984561],"node":"STOMSB","n":[-1.425153,98.984561]},{"no":100,"reg":"SBT","prog":"DONE SURVEY","sto":"SLN","s":[-0.729167,100.756943],"node":"STOSLN","n":[-0.729167,100.756943]},{"no":101,"reg":"SBT","prog":"DONE SURVEY","sto":"SRT","s":[-1.585569,100.646595],"node":"STOSRT","n":[-1.585569,100.646595]},{"no":103,"reg":"SBT","prog":"DONE SURVEY","sto":"SLM","s":[-0.514434,100.052461],"node":"STOSLM","n":[-0.514434,100.052461]},{"no":104,"reg":"SBT","prog":"DONE SURVEY","sto":"TKU","s":[-0.40105,99.922806],"node":"STOTKU","n":[-0.40105,99.922806]},{"no":106,"reg":"SBU","prog":"DONE SURVEY","sto":"TSE","s":[5.01576,95.91399],"node":"STOTSE","n":[5.01576,95.91399]},{"no":56,"reg":"SBT","prog":"DONE SURVEY","sto":"PKR","s":[0.422057,101.858718],"node":"SSI293","n":[0.605222,101.801444]},{"no":81,"reg":"SBT","prog":"DELIVERY","sto":"BKN","s":[0.337267,101.022111],"node":"BKG036","n":[0.514451,101.086424]},{"no":57,"reg":"SBS","prog":"DONE SURVEY","sto":"KBI","s":[-4.830727,104.88905],"node":"KBI008","n":[-4.88108,104.983]},{"no":46,"reg":"SBS","prog":"DONE SURVEY","sto":"MPA","s":[-4.315594,104.347813],"node":"OKU037","n":[-4.322555,104.087819]},{"no":47,"reg":"SBS","prog":"DONE SURVEY","sto":"BLT","s":[-4.109426,104.640601],"node":"MPR016","n":[-3.81372,104.614]},{"no":267,"reg":"SBS","prog":"DONE SURVEY","sto":"LHT","s":[-3.795087,103.533114],"node":"LHT054","n":[-3.78022,103.64637]},{"no":45,"reg":"SBS","prog":"DONE SURVEY","sto":"TMO","s":[-3.197211,102.94618],"node":"LLG180","n":[-2.91939,103.152]},{"no":60,"reg":"SBS","prog":"POWER ON","sto":"KBO","s":[-2.484206,106.418561],"node":"KOB039","n":[-2.60208,106.773]},{"no":48,"reg":"SBT","prog":"DONE SURVEY","sto":"BKR","s":[0.438729,101.452864],"node":"BKG050","n":[-0.11487,101.10142]},{"no":64,"reg":"SBT","prog":"DROP SITE","sto":"BLP","s":[1.15441,103.88903],"node":"STO BLP","n":[1.15441,103.88903]},{"no":65,"reg":"SBT","prog":"DROP SITE","sto":"TPJ","s":[-2.053807,99.575553],"node":"STO TPJ","n":[-2.053807,99.575553]},{"no":67,"reg":"SBU","prog":"DROP SITE","sto":"KBJ","s":[3.102278,98.496859],"node":"MINI OLT MEREK","n":[2.943647,98.5237]},{"no":71,"reg":"SBT","prog":"DROP SITE","sto":"SPE","s":[0.093537,99.826119],"node":"LSK088 D","n":null},{"no":69,"reg":"SBS","prog":"DROP SITE","sto":"TJK","s":[-5.410744,105.256298],"node":"KOT020 D","n":null},{"no":68,"reg":"SBS","prog":"DROP SITE","sto":"UNT","s":[-4.290356,105.220824],"node":"MGA066 D","n":null},{"no":70,"reg":"SBS","prog":"DROP SITE","sto":"PGA","s":[-4.014859,103.249799],"node":"LHT205 D","n":null},{"no":108,"reg":"SBS","prog":"DELIVERY","sto":"PGA","s":[-4.014859,103.249799],"node":"LHT205","n":[-3.86882,103.08173]},{"no":63,"reg":"SBS","prog":"DROP SITE","sto":"LHT","s":[-3.795087,103.533114],"node":"LHT146","n":[-3.43022,103.042]},{"no":110,"reg":"SBS","prog":"DROP SITE","sto":"MBN","s":[-1.715752,103.262861],"node":"MBN006 D","n":null},{"no":87,"reg":"SBT","prog":"INSTALASI","sto":"UGD","s":[0.278178,99.548127],"node":"LSK118","n":[0.30666,99.43779]},{"no":66,"reg":"SBT","prog":"DROP SITE","sto":"UGD","s":[0.278178,99.548127],"node":"LSK118 D","n":null},{"no":107,"reg":"SBS","prog":"MATERIAL ONSITE","sto":"UNT","s":[-4.290356,105.220824],"node":"MGA066","n":[-4.29575,105.096]},{"no":26,"reg":"SBS","prog":"ON AIR","sto":"TKB","s":[-5.444719,105.269191],"node":"MINI OLT HANURA","n":null},{"no":30,"reg":"SBS","prog":"ON AIR","sto":"PGP","s":[-2.118313,106.114839],"node":"KOB024","n":[-2.118292,106.114889]},{"no":31,"reg":"SBU","prog":"ON AIR","sto":"PUB","s":[3.627364,98.681387],"node":"CITRALAND","n":null},{"no":32,"reg":"SBU","prog":"ON AIR","sto":"TJR","s":[3.522097,98.781092],"node":"DITLANTAS POLDASU","n":null},{"no":33,"reg":"SBS","prog":"ON AIR","sto":"SKY","s":[-2.88896,103.838687],"node":"SKY162","n":[-2.66078,103.945]},{"no":77,"reg":"SBU","prog":"ON AIR","sto":"MBO","s":[4.135287,96.129711],"node":"MBO102","n":[4.31273,95.96798]},{"no":8,"reg":"SBU","prog":"ON AIR","sto":"PMS","s":[2.958178,99.062733],"node":"PMR043","n":[2.884995,99.15601]},{"no":22,"reg":"SBT","prog":"ON AIR","sto":"BGU","s":[1.698424,100.407612],"node":"UJT666","n":[1.764378,100.405546]},{"no":10,"reg":"SBT","prog":"ON AIR","sto":"BGU","s":[1.698424,100.407612],"node":"UJT515","n":[1.69275,100.7112]},{"no":11,"reg":"SBT","prog":"ON AIR","sto":"PPN","s":[0.861741,100.301129],"node":"PPN224","n":[1.078133,100.2344]},{"no":39,"reg":"SBT","prog":"ON AIR","sto":"PPN","s":[0.861741,100.301129],"node":"PPN598","n":[0.98642,100.285]},{"no":21,"reg":"SBT","prog":"ON AIR","sto":"PPN","s":[0.861741,100.301129],"node":"PPN636","n":[0.95434,100.3821]},{"no":37,"reg":"SBT","prog":"ON AIR","sto":"MIS","s":[0.736349,101.449227],"node":"BLS681","n":[0.921089,101.377765]},{"no":38,"reg":"SBT","prog":"ON AIR","sto":"PPN","s":[0.861741,100.301129],"node":"PPN350","n":[0.90785,100.3663]},{"no":35,"reg":"SBT","prog":"ON AIR","sto":"UBT","s":[0.711718,100.533182],"node":"PPN645","n":[0.80302,100.5826]},{"no":29,"reg":"SBT","prog":"ON AIR","sto":"PKR","s":[0.422057,101.858718],"node":"PKR511","n":[0.45967,101.904]},{"no":23,"reg":"SBT","prog":"ON AIR","sto":"UGD","s":[0.278178,99.548127],"node":"SME048","n":[0.388137,99.372475]},{"no":89,"reg":"SBS","prog":"ON AIR","sto":"TJK","s":[-5.410744,105.256298],"node":"KOT020","n":[-5.65225,104.878]},{"no":25,"reg":"SBS","prog":"ON AIR","sto":"TJK","s":[-5.410744,105.256298],"node":"KLA036","n":[-5.59992,105.142]},{"no":50,"reg":"SBS","prog":"ON AIR","sto":"TGP","s":[-5.364846,104.78327],"node":"KOT029","n":[-5.26908,104.72499]},{"no":34,"reg":"SBS","prog":"ON AIR","sto":"UNT","s":[-4.290356,105.220824],"node":"MGA025","n":[-4.2165,105.665]},{"no":16,"reg":"SBS","prog":"ON AIR","sto":"TIS","s":[-4.077192,102.576919],"node":"TIS036","n":[-4.11813,102.619]},{"no":7,"reg":"SBS","prog":"ON AIR","sto":"BNC","s":[-3.796246,102.265914],"node":"AGR076","n":[-3.73588,102.255]},{"no":27,"reg":"SBS","prog":"ON AIR","sto":"PDP","s":[-3.7883,102.966591],"node":"LHT019","n":[-3.71922,102.92305]},{"no":62,"reg":"SBS","prog":"ON AIR","sto":"AGR","s":[-3.439281,102.194276],"node":"AGR044","n":[-3.70306,102.49]},{"no":14,"reg":"SBS","prog":"ON AIR","sto":"AGR","s":[-3.439281,102.194276],"node":"AGR100","n":[-3.45076,102.093]},{"no":15,"reg":"SBS","prog":"ON AIR","sto":"AGR","s":[-3.439281,102.194276],"node":"AGR080","n":[-3.40208,102.17]},{"no":19,"reg":"SBS","prog":"ON AIR","sto":"PBM","s":[-3.431962,104.236871],"node":"PBM025","n":[-3.38096,104.32899]},{"no":4,"reg":"SBS","prog":"ON AIR","sto":"AGR","s":[-3.439281,102.194276],"node":"AGR042","n":[-3.36248,102.097]},{"no":40,"reg":"SBS","prog":"ON AIR","sto":"MGR","s":[-2.872795,108.26785],"node":"TJN010","n":[-3.13039,107.65099]},{"no":12,"reg":"SBS","prog":"ON AIR","sto":"TBI","s":[-3.006132,106.462468],"node":"TBI048","n":[-3.02043,106.686]},{"no":13,"reg":"SBS","prog":"ON AIR","sto":"MGR","s":[-2.872795,108.26785],"node":"MGR032","n":[-2.6874,108.082]},{"no":28,"reg":"SBS","prog":"ON AIR","sto":"PLJ","s":[-3.008572,104.817547],"node":"PBI020","n":[-2.67011,105.12819]},{"no":18,"reg":"SBS","prog":"ON AIR","sto":"TBI","s":[-3.006132,106.462468],"node":"TBI016","n":[-2.58697,105.914]},{"no":17,"reg":"SBS","prog":"ON AIR","sto":"MKO","s":[-2.570129,101.11212],"node":"MKO015","n":[-2.4505,101.137]},{"no":9,"reg":"SBS","prog":"ON AIR","sto":"SLT","s":[-1.863112,106.106527],"node":"SLT131","n":[-1.75621,105.97509]},{"no":41,"reg":"SBS","prog":"ON AIR","sto":"MND","s":[-1.620163,103.531541],"node":"SGE017","n":[-1.70564,103.444]},{"no":59,"reg":"SBS","prog":"ON AIR","sto":"MAB","s":[-1.497604,102.11733],"node":"MAB018","n":[-1.69789,102.283]},{"no":6,"reg":"SBS","prog":"ON AIR","sto":"PKB","s":[-1.203851,103.79124],"node":"MSK012","n":[-1.25033,103.563]},{"no":36,"reg":"SBT","prog":"ON AIR","sto":"KJI","s":[-0.906254,100.40602],"node":"PAD166","n":[-0.8347,100.37208]},{"no":20,"reg":"SBT","prog":"ON AIR","sto":"TBH","s":[-0.325568,103.159009],"node":"TBH034","n":[-0.23683,103.2715]},{"no":86,"reg":"SBT","prog":"ON AIR","sto":"PNB","s":[-0.274682,100.717529],"node":"SITE PAKAN RABAA","n":null},{"no":78,"reg":"SBT","prog":"ON AIR","sto":"TBH","s":[-0.325568,103.159009],"node":"SHELTER TELKOM TELUK KIAMBANG","n":null},{"no":73,"reg":"SBT","prog":"POWER ON","sto":"SGP","s":[1.360677,102.157025],"node":"BLS612","n":[1.541436,101.9014]},{"no":5,"reg":"SBT","prog":"ON AIR","sto":"MIS","s":[0.736349,101.449227],"node":"PPN612","n":[0.83065,101.1044]},{"no":24,"reg":"SBT","prog":"ON AIR","sto":"MIS","s":[0.736349,101.449227],"node":"PPN612","n":[0.83065,101.1044]},{"no":80,"reg":"SBT","prog":"POWER ON","sto":"UBT","s":[0.711718,100.533182],"node":"PPN531","n":[0.81082,100.7239]},{"no":72,"reg":"SBT","prog":"ON AIR","sto":"UGD","s":[0.278178,99.548127],"node":"LSK010","n":[0.3922,99.46865]},{"no":88,"reg":"SBT","prog":"ON AIR","sto":"UGD","s":[0.278178,99.548127],"node":"LSK010","n":[0.3922,99.46865]},{"no":76,"reg":"SBT","prog":"POWER ON","sto":"RBI","s":[0.56943,101.426962],"node":"BKG057","n":[0.30266,101.583506]},{"no":3,"reg":"SBT","prog":"POWER ON","sto":"SOK","s":[0.156351,102.067732],"node":"PKR506","n":[0.215112,102.0223]},{"no":74,"reg":"SBT","prog":"ON AIR","sto":"SOK","s":[0.156351,102.067732],"node":"PKR573","n":[0.103137,102.117898]},{"no":109,"reg":"SBS","prog":"POWER ON","sto":"BTH","s":[-4.791538,103.354205],"node":"BIN003","n":[-4.87327,103.505]},{"no":58,"reg":"SBS","prog":"POWER ON","sto":"BKM","s":[-4.865309,104.566658],"node":"BLU002","n":[-4.78378,104.57698]},{"no":2,"reg":"SBS","prog":"ON AIR","sto":"MNA","s":[-4.450095,102.923794],"node":"TIS011","n":[-4.34597,102.802]},{"no":1,"reg":"SBS","prog":"POWER ON","sto":"UNT","s":[-4.290356,105.220824],"node":"MGA024","n":[-3.99186,105.33799]},{"no":42,"reg":"SBS","prog":"POWER ON","sto":"SKY","s":[-2.88896,103.838687],"node":"SKY061","n":[-2.76081,103.5786]},{"no":49,"reg":"SBT","prog":"POWER ON","sto":"RGT","s":[-0.374146,102.54748],"node":"RGT536","n":[-0.76613,102.55156]},{"no":84,"reg":"SBT","prog":"ON AIR","sto":"LIN","s":[-0.450577,100.7527],"node":"MSJ065","n":[-0.576278,100.838972]}];
 const STAGES=['AANWIJZING','DONE SURVEY','DELIVERY','MATERIAL ONSITE','DROP SITE','INSTALASI','POWER ON','ON AIR'];
-const SCOL=['#cbd5e1','#f97316','#f59e0b','#eab308','#ef4444','#4ade80','#2dd4bf','#22c55e'];
+const SCOL=['#cbd5e1','#fb923c','#fbbf24','#facc15','#ef4444','#a3e635','#34d399','#22c55e'];
 const REGN={SBT:'Sumbagteng',SBS:'Sumbagsel',SBU:'Sumbagut'};
 const sIdx=p=>STAGES.indexOf(p);
 const R=6371,rad=x=>x*Math.PI/180;
@@ -100,29 +103,27 @@ const NODES=RAW.filter(r=>r.n).map(r=>{
   const own=STO[r.sto],dOwn=hav(r.n,own.c);
   const others=STOL.map(s=>({s,d:hav(r.n,s.c)})).filter(x=>x.d>0.01).sort((a,b)=>a.d-b.d);
   const co=dOwn<0.01;
-  return {...r,dOwn,co,near:others[0].s,dNear:others[0].d,stage:sIdx(r.prog)};
+  const near=others[0]||{s:own,d:0};
+  return {...r,dOwn,co,near:near.s,dNear:near.d,stage:sIdx(r.prog)};
 });
 const MISSING=RAW.filter(r=>!r.n).length;
 
 const map=L.map('map',{zoomControl:false,preferCanvas:false}).setView([-1,102],6);
 L.control.zoom({position:'bottomright'}).addTo(map);
-// Basemap tanpa API key. Jika OSM gagal memuat tile berulang kali, alihkan ke Esri.
-const osmTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'});
-const esriTiles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, HERE, Garmin, OpenStreetMap contributors'});
-let activeTiles=osmTiles,osmErrors=0,usingFallback=false;
-osmTiles.on('tileerror',()=>{osmErrors++;if(osmErrors>=4&&!usingFallback&&tilesOn.checked){usingFallback=true;map.removeLayer(osmTiles);activeTiles=esriTiles;esriTiles.addTo(map);gstat.textContent='Peta utama bermasalah; beralih ke Esri World Street Map.';}});
-osmTiles.addTo(map);
-map.createPane('geo').style.zIndex=250;
+// Peta online tunggal: OpenStreetMap (tanpa API key).
+const osmTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
+map.createPane('stoPane');map.getPane('stoPane').style.zIndex=350; // Marker STO berada di bawah marker node agar node pada koordinat sama tetap bisa diklik.
 const stoLayer=L.layerGroup().addTo(map),nodeLayer=L.layerGroup().addTo(map),routeLayer=L.layerGroup().addTo(map);
 
-const st={reg:'',prog:'',sto:''};
-Object.entries(REGN).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=`${v} (${RAW.filter(r=>r.reg===k).length})`;fReg.appendChild(o)});
-STOL.map(s=>s.code).sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;fSto.appendChild(o)});
-STAGES.forEach((stage,i)=>{const o=document.createElement('option');o.value=stage;o.textContent=`● ${stage} (${RAW.filter(r=>r.prog===stage).length})`;o.style.backgroundColor=SCOL[i];o.style.color=i===0?'#0b1220':'#07111f';fProg.appendChild(o)});
+const st={reg:'',prog:'',sto:'',search:''};
+Object.entries(REGN).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=`◈  ${v} · ${RAW.filter(r=>r.reg===k).length}`;fReg.appendChild(o)});
+STOL.map(s=>s.code).sort().forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=`▦  ${c}`;fSto.appendChild(o)});
+STAGES.forEach((stage,i)=>{const o=document.createElement('option');o.value=stage;o.textContent=`●  ${stage} (${RAW.filter(r=>r.prog===stage).length})`;fProg.appendChild(o)});
 fReg.onchange=()=>{st.reg=fReg.value;render()};
 fSto.onchange=()=>{st.sto=fSto.value;render()};
-fProg.onchange=()=>{st.prog=fProg.value;const i=STAGES.indexOf(st.prog);fProg.style.borderLeft=st.prog?`5px solid ${SCOL[i]}`:'1px solid #263247';render()};
-reset.onclick=()=>{st.reg='';st.prog='';st.sto='';fReg.value='';fSto.value='';fProg.value='';render()};
+fProg.onchange=()=>{st.prog=fProg.value;const i=STAGES.indexOf(st.prog);fProg.style.borderLeft=st.prog?`5px solid ${SCOL[i]}`:'1px solid #34445d';render()};
+fSearch.addEventListener('input',()=>{st.search=fSearch.value.trim().toLowerCase();render(false)});
+reset.onclick=()=>{st.reg='';st.prog='';st.sto='';st.search='';fReg.value='';fSto.value='';fProg.value='';fSearch.value='';fProg.style.borderLeft='';render()};
 
 let sel=null,anim=null,activePopup=null;
 const issueStore=(()=>{try{return JSON.parse(localStorage.getItem('isp_node_issues')||'{}')}catch(e){return {}}})();
@@ -140,23 +141,29 @@ async function loadWeather(lat,lon,box){
 function clearRoute(){if(anim)cancelAnimationFrame(anim);anim=null;routeLayer.clearLayers();sel=null;if(activePopup){map.closePopup(activePopup);activePopup=null}}
 map.on('click',clearRoute);
 
-function render(){
+function render(fit=true){
   clearRoute();stoLayer.clearLayers();nodeLayer.clearLayers();
-  const vis=NODES.filter(n=>(!st.reg||n.reg===st.reg)&&(!st.prog||n.prog===st.prog)&&(!st.sto||n.sto===st.sto));
+  const vis=NODES.filter(n=>(!st.reg||n.reg===st.reg)&&(!st.prog||n.prog===st.prog)&&(!st.sto||n.sto===st.sto)&&(!st.search||[n.node,n.sto,n.reg,REGN[n.reg],String(n.no)].some(v=>String(v).toLowerCase().includes(st.search))));
   const usedSto=new Set(vis.map(n=>n.sto));
   usedSto.forEach(c=>{const s=STO[c];
-    L.marker(s.c,{icon:L.divIcon({className:'',html:'<div class="sto-ic"></div>',iconSize:[14,14]}),zIndexOffset:500})
+    L.marker(s.c,{pane:'stoPane',icon:L.divIcon({className:'',html:'<div class="sto-ic"></div>',iconSize:[14,14]}),zIndexOffset:0})
      .bindTooltip('STO '+c,{permanent:true,direction:'top',offset:[0,-8],className:'sto-label',opacity:1}).addTo(stoLayer)});
   vis.forEach(n=>{
-    const m=L.circleMarker(n.n,{radius:7,color:'#0b1220',weight:1.5,fillColor:SCOL[n.stage],fillOpacity:.98}).addTo(nodeLayer);
-    m.bindTooltip(`${n.node} · ${n.prog}`,{permanent:true,direction:'right',offset:[8,0],className:`node-label stage-${n.stage}`,opacity:1});
+    const m=L.circleMarker(n.n,{radius:7,color:'#07111f',weight:1.5,fillColor:SCOL[n.stage],fillOpacity:.98}).addTo(nodeLayer);
+    // Label hanya Site ID/nama node; progress ada di popup.
+    m.bindTooltip(`${esc(n.node)}`,{permanent:true,direction:'right',offset:[8,0],className:`node-label stage-${n.stage}`,opacity:1});
     m.on('click',e=>{L.DomEvent.stopPropagation(e);showRoute(n,m)});
   });
-  stat.textContent=`${vis.length} node · ${usedSto.size} STO ditampilkan`+(MISSING?` · ${MISSING} node belum punya koordinat`:'');
+  stat.textContent=`${vis.length} site · ${usedSto.size} STO ditampilkan`+(MISSING?` · ${MISSING} site tanpa koordinat`:'' );
   const pts=[...vis.map(n=>n.n),...[...usedSto].map(c=>STO[c].c)];
-  if(pts.length)map.flyToBounds(L.latLngBounds(pts).pad(.15),{duration:.8,maxZoom:12});
+  if(fit&&pts.length)map.flyToBounds(L.latLngBounds(pts).pad(.15),{duration:.7,maxZoom:12});
 }
 
+function decodePolyline(encoded,precision=6){
+  let index=0,lat=0,lng=0,coords=[];
+  while(index<encoded.length){let b,shift=0,result=0;do{b=encoded.charCodeAt(index++)-63;result|=(b&31)<<shift;shift+=5}while(b>=32);lat+=((result&1)?~(result>>1):(result>>1));shift=0;result=0;do{b=encoded.charCodeAt(index++)-63;result|=(b&31)<<shift;shift+=5}while(b>=32);lng+=((result&1)?~(result>>1):(result>>1));coords.push([lat/10**precision,lng/10**precision]);}
+  return coords;
+}
 function showRoute(n,marker){
   clearRoute();sel=n;
   const col=SCOL[n.stage],pct=Math.round((n.stage+1)/STAGES.length*100);
@@ -164,14 +171,14 @@ function showRoute(n,marker){
   const issue=issueStore[String(n.no)]||'';
   const html=`<div class="popup-card">
     <div class="popup-head"><div><div class="popup-title">${esc(n.node)}</div><div class="popup-sub">${esc(REGN[n.reg])} · STO ${esc(n.sto)}</div></div><span class="popup-tag" style="background:${col}">${esc(n.prog)}</span></div>
-    <div class="popup-sub" style="margin-top:10px">Jarak ke STO terdekat (${esc(n.near.code)})</div><div class="popup-distance">${n.co?'0 km':n.dNear.toFixed(2)+' km'}</div>
+    <div class="popup-sub" style="margin-top:10px">${n.co?`Lokasi sama dengan STO ${esc(n.sto)}`:`Jarak ke STO terdekat (${esc(n.near.code)})`}</div><div class="popup-distance">${n.co?'0 km':n.dNear.toFixed(2)+' km'}</div>
     <div class="popup-row"><span>STO induk</span><b>${esc(n.sto)} · ${n.dOwn.toFixed(2)} km</b></div>
     <div class="popup-row"><span>Progress</span><b>${n.stage+1}/${STAGES.length} · ${pct}%</b></div>
     ${diffSto?`<div class="popup-sub" style="margin-top:6px">STO terdekat ${esc(n.near.code)} berbeda dari STO induk ${esc(n.sto)}.</div>`:''}
     <div class="weather-card"><div class="weather-title">Cuaca hari ini · titik node</div><div data-weather><div class="weather-detail">Memuat cuaca...</div></div></div>
     <label class="issue-label" for="issue-${n.no}">Issue / kendala lapangan</label><textarea class="issue-input" id="issue-${n.no}" placeholder="Tulis issue, kendala material, akses, perizinan...">${esc(issue)}</textarea>
     <button class="issue-save" type="button" data-save-issue="${n.no}">Simpan Issue</button><div class="issue-status" data-issue-status></div>
-    <div class="popup-sub" style="margin-top:8px">Cuaca dari Open-Meteo. Jarak dihitung garis lurus (Haversine), bukan jalur kabel.</div>
+    <div class="popup-sub route-note" style="margin-top:8px">Cuaca dari Open-Meteo. Sedang mencari rute pedestrian pada jaringan jalan OpenStreetMap.</div>
   </div>`;
   const popup=L.popup({className:'node-popup',closeButton:true,autoPan:true,autoPanPadding:[24,24],keepInView:true,maxWidth:300,offset:[0,-8]})
     .setLatLng(n.n).setContent(html).openOn(map);
@@ -188,85 +195,27 @@ function showRoute(n,marker){
     });
   }
   L.circleMarker(n.n,{radius:14,color:col,weight:2,fill:false,opacity:.9}).addTo(routeLayer);
-  if(n.co)return;
-  if(diffSto){const o=STO[n.sto];L.polyline([n.n,o.c],{color:'#94a3b8',weight:2,dashArray:'3 8',opacity:.7}).addTo(routeLayer)}
+  if(n.co)return; // Popup tetap tampil untuk node tepat di koordinat STO.
   const a=n.n,b=n.near.c;
-  const glow=L.polyline([a,a],{color:col,weight:9,opacity:.25}).addTo(routeLayer);
-  const line=L.polyline([a,a],{color:col,weight:3.5,className:'flow'}).addTo(routeLayer);
-  const dot=L.circleMarker(a,{radius:5,color:'#fff',weight:2,fillColor:col,fillOpacity:1}).addTo(routeLayer);
-  const t0=performance.now(),D=1100;
-  const at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-  (function step(now){const t=Math.min((now-t0)/D,1),e=1-Math.pow(1-t,3),pos=at(e);glow.setLatLngs([a,pos]);line.setLatLngs([a,pos]);dot.setLatLng(pos);if(t<1){anim=requestAnimationFrame(step);return}L.tooltip({permanent:true,direction:'top',className:'dist'}).setLatLng(at(.5)).setContent(n.dNear.toFixed(2)+' km').addTo(routeLayer);const loop=ts=>{dot.setLatLng(at(((ts-t0)%1600)/1600));anim=requestAnimationFrame(loop)};anim=requestAnimationFrame(loop)})(t0);
-}
-
-// Import CSV: kolom Node dan Issue; pencocokan dapat memakai nomor data atau nama node.
-csvfile.addEventListener('change',e=>{
-  const file=e.target.files[0];if(!file)return;const reader=new FileReader();
-  reader.onload=()=>{
+  const straight=L.polyline([a,b],{color:col,weight:2,dashArray:'5 7',opacity:.35}).addTo(routeLayer);
+  const routeLine=L.polyline([a,a],{color:col,weight:4,opacity:.95,className:'flow'}).addTo(routeLayer);
+  const popupBox=popup.getElement();
+  const routeNote=popupBox&&popupBox.querySelector('.route-note');
+  (async()=>{
     try{
-      const lines=String(reader.result).replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
-      const parseLine=line=>{const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&q){cur+='"';i++}else if(ch==='"')q=!q;else if(ch===','&&!q){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out};
-      const head=parseLine(lines.shift()).map(x=>x.toLowerCase());
-      const ni=head.findIndex(x=>['node','nama node','no','id'].includes(x));const ii=head.findIndex(x=>['issue','kendala','problem'].includes(x));
-      if(ni<0||ii<0)throw new Error('Header CSV harus memiliki kolom Node dan Issue.');
-      let count=0;lines.forEach(line=>{const row=parseLine(line),key=row[ni],value=row[ii]||'';if(!key)return;const node=NODES.find(n=>String(n.no)===key||n.node.toLowerCase()===key.toLowerCase());if(node){issueStore[String(node.no)]=value;count++}});
-      localStorage.setItem('isp_node_issues',JSON.stringify(issueStore));csvstat.textContent=`${count} issue berhasil diimpor. Buka marker untuk melihat issue.`;
-    }catch(err){csvstat.textContent='CSV gagal dibaca: '+err.message}
-  };reader.readAsText(file);
-});
+      const response=await fetch('https://valhalla1.openstreetmap.de/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locations:[{lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]}],costing:'pedestrian',units:'kilometers'})});
+      if(!response.ok)throw new Error('Layanan rute tidak tersedia');
+      const data=await response.json();if(activePopup!==popup)return;const leg=data.trip&&data.trip.legs&&data.trip.legs[0];
+      if(!leg||!leg.shape)throw new Error('Rute pedestrian tidak ditemukan');
+      const shape=decodePolyline(leg.shape,6);if(!shape.length)throw new Error('Geometri rute kosong');
+      routeLine.setLatLngs(shape);straight.setStyle({opacity:.08});
+      const km=data.trip.summary.length;
+      L.tooltip({permanent:true,direction:'top',className:'dist'}).setLatLng(shape[Math.floor(shape.length/2)]).setContent(km.toFixed(2)+' km · pedestrian').addTo(routeLayer);
+      if(routeNote)routeNote.textContent='Rute mengikuti jaringan jalan/jalur pejalan kaki OpenStreetMap · '+km.toFixed(2)+' km.';
+      map.fitBounds(L.latLngBounds(shape).pad(.25),{maxZoom:14,duration:.6});
+    }catch(err){if(activePopup!==popup)return;if(routeNote)routeNote.textContent='Rute pedestrian belum tersedia dari layanan publik. Garis putus-putus menunjukkan jarak garis lurus '+n.dNear.toFixed(2)+' km.';}
+  })();
+}
 
-// ===== Batas wilayah Sumatra (GeoJSON lokal) =====
-const SUMATRA=new Set(['11','12','13','14','15','16','17','18','19','21']);
-let geoLayer=null,SUMBOUNDS=null;
-function simplifyRing(r,tol){
-  const out=[r[0]];
-  for(let i=1;i<r.length-1;i++){const l=out[out.length-1];
-    if(Math.abs(r[i][0]-l[0])+Math.abs(r[i][1]-l[1])>=tol)out.push(r[i]);}
-  out.push(r[r.length-1]);
-  return out.length>=4?out.map(c=>[+c[0].toFixed(4),+c[1].toFixed(4)]):null;
-}
-function reduceGeo(gj){
-  const feats=[];
-  (gj.features||[]).forEach(f=>{
-    const kode=String((f.properties||{}).KODE_PROV||'');
-    if(!SUMATRA.has(kode))return;
-    const g=f.geometry;if(!g)return;
-    const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
-    const np=[];
-    polys.forEach(poly=>{
-      const rings=poly.map(r=>simplifyRing(r,0.006)).filter(Boolean);
-      if(rings.length)np.push(rings);
-    });
-    if(np.length)feats.push({type:'Feature',properties:{KODE_PROV:kode,PROVINSI:f.properties.PROVINSI||kode},geometry:{type:'MultiPolygon',coordinates:np}});
-  });
-  return {type:'FeatureCollection',features:feats};
-}
-function drawGeo(gj,save){
-  if(geoLayer)map.removeLayer(geoLayer);
-  geoLayer=L.geoJSON(gj,{pane:'geo',style:{color:'#475569',weight:1,fillColor:'#1e293b',fillOpacity:.75},
-    onEachFeature:(f,l)=>{l.bindTooltip(f.properties.PROVINSI,{sticky:true,className:'prov'});
-      l.on('mouseover',()=>l.setStyle({fillColor:'#334155'}));l.on('mouseout',()=>geoLayer.resetStyle(l));}}).addTo(map);
-  SUMBOUNDS=geoLayer.getBounds();
-  map.setMaxBounds(SUMBOUNDS.pad(.35));map.setMinZoom(5);
-  map.fitBounds(SUMBOUNDS,{padding:[20,20]});
-  gstat.textContent=gj.features.length+' provinsi Sumatra dimuat: '+gj.features.map(f=>f.properties.PROVINSI).join(', ');
-  if(save){try{localStorage.setItem('geo_sumatra',JSON.stringify(gj))}catch(e){gstat.textContent+=' (tidak tersimpan di browser)'}}
-}
-function loadGeoText(txt){
-  try{
-    const gj=reduceGeo(JSON.parse(txt));
-    if(!gj.features.length){gstat.textContent='Tidak ada provinsi Sumatra di file ini (butuh properti KODE_PROV).';return}
-    drawGeo(gj,true);
-  }catch(e){gstat.textContent='File tidak valid: '+e.message}
-}
-function readGeoFile(f){if(!f)return;gstat.textContent='Membaca '+f.name+'…';const r=new FileReader();r.onload=()=>loadGeoText(r.result);r.readAsText(f)}
-gfile.onchange=e=>readGeoFile(e.target.files[0]);
-['dragenter','dragover'].forEach(ev=>window.addEventListener(ev,e=>{e.preventDefault();gdrop.classList.add('drag')}));
-['dragleave','drop'].forEach(ev=>window.addEventListener(ev,e=>{e.preventDefault();gdrop.classList.remove('drag')}));
-window.addEventListener('drop',e=>readGeoFile(e.dataTransfer.files[0]));
-tilesOn.onchange=()=>{
-  if(tilesOn.checked){activeTiles.addTo(map)}else{map.removeLayer(osmTiles);map.removeLayer(esriTiles)}
-};
-try{const c=localStorage.getItem('geo_sumatra');if(c)drawGeo(JSON.parse(c),false)}catch(e){}
 render();
 </script></body></html>
